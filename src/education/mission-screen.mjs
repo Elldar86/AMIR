@@ -1,3 +1,4 @@
+import { panelTabs } from './mobile-panel.mjs';
 import { countDivisors } from './task-types.mjs';
 import { importModule } from './module-import.mjs';
 import { createTaskSession } from './session.mjs';
@@ -87,10 +88,12 @@ export function playMission(module, progress, onResume) {
       const total = task.params.number;
       const targetCount = countDivisors(total);
       element('p', `Разложи ${total} деталей по равным комплектам без остатка. Найди ${targetCount} вариантов, чтобы завершить коробку.`);
+      content.lastElementChild.classList.add('panel-help');
       const next = element('p', '');
       next.className = 'next-action';
       const form = element('form', '');
       const original = element('details', '', form);
+      original.className = 'panel-help';
       element('summary', 'Условие механика', original);
       element('p', task.prompt, original);
       const input = element('input', '', form);
@@ -110,6 +113,7 @@ export function playMission(module, progress, onResume) {
       const inventory = element('div', '', bench);
       inventory.setAttribute('aria-live', 'polite');
       const move = element('button', 'Разложить по одной', bench);
+      move.className = 'single-row';
       move.type = 'button';
       const fill = element('button', 'Разложить поровну', bench);
       fill.type = 'button';
@@ -141,12 +145,13 @@ export function playMission(module, progress, onResume) {
         swap.hidden = !(recorded && !leftover && !valid.includes(rows));
         const nextSmall = Array.from({length: Math.floor(Math.sqrt(total))}, (_,i) => i + 1)
           .find(n => !valid.includes(n) && total % n === 0);
+        move.hidden = move.disabled;
         let instruction;
         if (count === targetCount) instruction = entries.length === count ? 'Все варианты найдены.' : 'Открой список и убери лишние или повторяющиеся числа.';
         else if (!swap.hidden) instruction = `Записано: ${kitCount} × ${rows}. Поменяй ряды и столбцы. Сколько комплектов получится теперь?`;
         else if (recorded && rows === kitCount && !leftover) instruction = `В паре ${kitCount} × ${rows} оба числа одинаковы. Этот вариант нужен один раз. Ищи другую пару.`;
         else if (recorded) instruction = nextSmall ? 'Пара записана. Ищи следующую пару множителей: начни с меньшего числа и проверь, делятся ли детали поровну.' : 'Проверь пары: записаны ли оба числа каждой пары?';
-        else if (!rows) instruction = `Сколько деталей будет в каждом из ${kitCount} комплектов? Нажми «Разложить поровну» и проверь свою догадку.`;
+        else if (!rows) instruction = `Сколько деталей поместится в каждый комплект? Нажми «Разложить поровну».`;
         else if (!leftover) instruction = 'Коробка пуста. Нажми «Записать вариант».';
         else if (leftover < kitCount) instruction = 'Деталей на ещё один ряд не хватает. Попробуй другое число комплектов.';
         else instruction = 'Продолжай раскладку, пока хватает деталей на все комплекты.';
@@ -167,6 +172,7 @@ export function playMission(module, progress, onResume) {
       input.remove();
       input.setAttribute('aria-label', 'Найденные варианты количества комплектов');
       const manual = element('details','',form);
+      manual.className = 'panel-help';
       element('summary','Ввести или исправить список вручную',manual);
       manual.append(input);
       const found = element('p','',bench);
@@ -190,6 +196,7 @@ export function playMission(module, progress, onResume) {
         if (!session.submit(readAnswer()).correct) {
           if (!manualSubmit) return;
           feedback.textContent = message = 'Пока не получилось. Исправь ответ или открой подсказку.';
+          content.querySelector('.panel-tabs button:last-child')?.click();
           manual.open = true;
           input.focus();
           return;
@@ -202,6 +209,7 @@ export function playMission(module, progress, onResume) {
         event.preventDefault();
         checkAnswer(true);
       };
+      panelTabs(content, 'Условие и помощь');
       const help = button('Подсказка', () => {
         draft = input.value;
         const hint = session.requestHint();
@@ -212,6 +220,9 @@ export function playMission(module, progress, onResume) {
         hintsDone = !hint || hint.level === Math.max(...task.hintSteps.map(step => step.level));
         render();
       });
+      help.className = 'panel-help';
+      feedback.className = 'panel-help';
+      if (message || practiceId) content.querySelector('.panel-tabs button:last-child').click();
       help.disabled = hintsDone;
       if (practiceId) button('Открыть тренировку', () => {
         draft = input.value;

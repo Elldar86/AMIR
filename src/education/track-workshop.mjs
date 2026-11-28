@@ -1,3 +1,4 @@
+import { panelTabs } from './mobile-panel.mjs';
 import { importModule } from './module-import.mjs';
 import { evaluateAnswer } from './task-types.mjs';
 
@@ -23,7 +24,8 @@ export function playWorkshop(module, mission, task, progress, resume) {
   const guide = add('p', markers ?
     `Каждый флаг отмечает целое число отрезков по ${task.params.base} м. Такие расстояния кратны ${task.params.base}.` :
     'Первый общий сигнал открывает ворота. Его такт — наименьшее общее кратное (НОК) двух периодов.');
-  guide.className = 'next-action';
+  guide.className = 'next-action panel-help';
+  panelTabs(panel, 'Зачем это нужно');
   const figure = add('div','');
   figure.className = 'instruments';
   const range = add('input','');
