@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "coordinates": "pixels from top left; +x right, +y down",
+  "assets": [
+    {
+      "id": "vehicle-11-body",
+      "path": "assets/vehicle/vehicle-11-body.png",
+      "width": 384,
+      "height": 192,
+      "scale": 1,
+      "pivot": [
+        192,
+        96
+      ],
+      "rearAxle": [
+        80,
+        154
+      ],
+      "frontAxle": [
+        304,
+        154
+      ],
+      "rearShockMount": [
+        96,
+        110
+      ],
+      "frontShockMount": [
+        288,
+        110
+      ],
+      "sha256": "1ec75f1ddfd0d8ca1e2fe8d117b704d4c87c509d507487c979d654381a67d422"
+    },
+    {
+      "id": "vehicle-11-wheel",
+      "path": "assets/vehicle/vehicle-11-wheel.png",
+      "width": 96,
+      "height": 96,
+      "scale": 1,
+      "pivot": [
+        48,
+        48
+      ],
+      "outerRadius": 46,
+      "bodyOffsets": [
+        [
+          32,
+          106
+        ],
+        [
+          256,
+          106
+        ]
+      ],
+      "sha256": "e39b1d8a458cedaf576fcd275aee3f009f73f327cd18ccd602dca00192cd32d4"
+    },
+    {
+      "id": "vehicle-11-chassis",
+      "path": "assets/vehicle/vehicle-11-chassis.png",
+      "width": 384,
+      "height": 96,
+      "scale": 1,
+      "originInBody": [
+        0,
+        96
+      ],
+      "sha256": "77f7b20fe459c292f847d13297a3538794d7612a25271ae18ddcd2a78da9a99d"
+    },
+    {
+      "id": "vehicle-11-shock",
+      "path": "assets/vehicle/vehicle-11-shock.png",
+      "width": 64,
+      "height": 128,
+      "scale": 1,
+      "topEye": [
+        32,
+        8
+      ],
+      "bottomEye": [
+        32,
+        120
+      ],
+      "sha256": "5c845e78b58d1fc86df12e3ecd6609e775743e3646f6677c743151aea99fa158"
+    },
+    {
+      "id": "track-checkpoint-flag",
+      "path": "assets/tracks/mountain/track-checkpoint-flag.png",
+      "width": 128,
+      "height": 192,
+      "scale": 1,
+      "ground": [
+        64,
+        188
+      ],
+      "sha256": "50e8076b59413889c34eb4311c1e8f991f3c01a58335486c27d1a9f6b745843d"
+    },
+    {
+      "id": "track-finish-banner",
+      "path": "assets/tracks/mountain/track-finish-banner.png",
+      "width": 256,
+      "height": 256,
+      "scale": 1,
+      "ground": [
+        128,
+        252
+      ],
+      "sha256": "f0835e8a7159c92fdead791e8af033811d42652bd659feacfe203f1bc70c223a"
+    },
+    {
+      "id": "pickup-coin",
+      "path": "assets/items/pickup-coin.png",
+      "width": 64,
+      "height": 64,
+      "scale": 1,
+      "pivot": [
+        32,
+        32
+      ],
+      "sha256": "e3a881f3c536fcdaca0f285be086bf9d49f07dd8fbc14d030aeb4c30cc6f8e8b"
+    },
+    {
+      "id": "upgrade-engine",
+      "path": "assets/items/upgrade-engine.png",
+      "width": 64,
+      "height": 64,
+      "scale": 1,
+      "pivot": [
+        32,
+        32
+      ],
+      "sha256": "1de8f42490e8e0feec7c506e4fdaa25d107ee195405bad6de5363aaabc990cd0"
+    },
+    {
+      "id": "mechanic-neutral",
+      "path": "assets/mechanic/mechanic-neutral.png",
+      "width": 320,
+      "height": 400,
+      "scale": 1,
+      "ground": [
+        160,
+        396
+      ],
+      "sha256": "8981df4b396eedd1cc46ba7e90cd2bad2b16d247d45e374084e6c0e3414bbdfe"
+    },
+    {
+      "id": "mechanic-explaining",
+      "path": "assets/mechanic/mechanic-explaining.png",
+      "width": 320,
+      "height": 400,
+      "scale": 1,
+      "ground": [
+        160,
+        396
+      ],
+      "sha256": "e00921dd832bd9eb9972bc48011bd12c16b58c91dee7cbf9c75206d334162a01"
+    },
+    {
+      "id": "terrain-grass-flat",
+      "path": "assets/tracks/mountain/terrain-grass-flat.png",
+      "width": 256,
+      "height": 256,
+      "scale": 1,
+      "surfaceLeft": 128,
+      "surfaceRight": 128,
+      "origin": [
+        0,
+        0
+      ],
+      "sha256": "b6b6f8ddfc148575749911cac6cd1733026e69d2d140ad5a663efdd702dd22f2"
+    },
+    {
+      "id": "terrain-grass-rise",
+      "path": "assets/tracks/mountain/terrain-grass-rise.png",
+      "width": 256,
+      "height": 256,
+      "scale": 1,
+      "surfaceLeft": 128,
+      "surfaceRight": 64,
+      "origin": [
+        0,
+        0
+      ],
+      "sha256": "6dc2b2ee1b05db06f8b94874eac0933ec61854c51bbabead308706e2e80c0954"
+    },
+    {
+      "id": "terrain-grass-fall",
+      "path": "assets/tracks/mountain/terrain-grass-fall.png",
+      "width": 256,
+      "height": 256,
+      "scale": 1,
+      "surfaceLeft": 64,
+      "surfaceRight": 128,
+      "origin": [
+        0,
+        0
+      ],
+      "sha256": "eb80e5ac146ff5e2e79484f102a01872598cdc98336ae0a743af8c7980ee57b9"
+    },
+    {
+      "id": "mountain-sky",
+      "path": "assets/tracks/mountain/mountain-sky.webp",
+      "width": 1440,
+      "height": 810,
+      "scale": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "parallax": 0,
+      "sha256": "d7ff5fe4b9aec1696df61853a43d61ba2b8cf91f7cdb1a3b1226a699c57ad2ac"
+    },
+    {
+      "id": "mountain-far",
+      "path": "assets/tracks/mountain/mountain-far.png",
+      "width": 1440,
+      "height": 810,
+      "scale": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "parallax": 0.15,
+      "repeatX": true,
+      "sha256": "381d2edb29b111a991183090a487854560bfbd8ce46a0e4b2fee84b63362d150"
+    },
+    {
+      "id": "mountain-mid",
+      "path": "assets/tracks/mountain/mountain-mid.png",
+      "width": 1440,
+      "height": 810,
+      "scale": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "parallax": 0.35,
+      "repeatX": true,
+      "sha256": "ac4e5032b21b87812fd2b57d274500efd5f3b1791bafc6c6b44afdcee9933f19"
+    },
+    {
+      "id": "mountain-near",
+      "path": "assets/tracks/mountain/mountain-near.png",
+      "width": 1440,
+      "height": 810,
+      "scale": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "parallax": 0.65,
+      "repeatX": true,
+      "sha256": "cd1768832e21503f4b971ad8bf086ed4388620ec872eed8dea4f8944cf5f5974"
+    },
+    {
+      "id": "garage-bg",
+      "path": "assets/garage/garage-bg.webp",
+      "width": 1440,
+      "height": 810,
+      "scale": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "sha256": "eb9eedaf2327253c4d7c64b184ad0622b9f8af04eb8f82145e7f2e311a3edfc4"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "track-workshop",
+  "version": "1.0.0",
+  "title": "Испытания на трассе",
+  "missions": [
+    {
+      "id": "markers",
+      "title": "Испытательная трасса",
+      "lessonIds": [
+        "markers"
+      ],
+      "rewardIds": [
+        "suspension"
+      ]
+    },
+    {
+      "id": "cycles",
+      "title": "Гоночная стратегия",
+      "lessonIds": [
+        "cycles"
+      ],
+      "rewardIds": [
+        "turbo"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "markers",
+      "title": "Испытательная трасса",
+      "taskIds": [
+        "markers-1",
+        "markers-2",
+        "markers-3",
+        "markers-4",
+        "markers-5",
+        "markers-6"
+      ]
+    },
+    {
+      "id": "cycles",
+      "title": "Гоночная стратегия",
+      "taskIds": [
+        "cycles-1",
+        "cycles-2",
+        "cycles-3",
+        "cycles-4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "markers-1",
+      "type": "positive-multiples",
+      "params": {
+        "base": 21,
+        "count": 3
+      },
+      "prompt": "Установи три флага на отметках, кратных 21 м.",
+      "hintSteps": []
+    },
+    {
+      "id": "markers-2",
+      "type": "positive-multiples",
+      "params": {
+        "base": 36,
+        "count": 3
+      },
+      "prompt": "Установи три флага на отметках, кратных 36 м.",
+      "hintSteps": []
+    },
+    {
+      "id": "markers-3",
+      "type": "positive-multiples",
+      "params": {
+        "base": 100,
+        "count": 3
+      },
+      "prompt": "Установи три флага на отметках, кратных 100 м.",
+      "hintSteps": []
+    },
+    {
+      "id": "markers-4",
+      "type": "positive-multiples",
+      "params": {
+        "base": 19,
+        "count": 3
+      },
+      "prompt": "Установи три флага на отметках, кратных 19 м.",
+      "hintSteps": []
+    },
+    {
+      "id": "markers-5",
+      "type": "positive-multiples",
+      "params": {
+        "base": 32,
+        "count": 3
+      },
+      "prompt": "Установи три флага на отметках, кратных 32 м.",
+      "hintSteps": []
+    },
+    {
+      "id": "markers-6",
+      "type": "positive-multiples",
+      "params": {
+        "base": 50,
+        "count": 3
+      },
+      "prompt": "Установи три флага на отметках, кратных 50 м.",
+      "hintSteps": []
+    },
+    {
+      "id": "cycles-1",
+      "type": "least-common-multiple",
+      "params": {
+        "a": 4,
+        "b": 10
+      },
+      "prompt": "Открой стартовые ворота при первом совместном сигнале. Периоды датчиков — 4 и 10 тактов.",
+      "hintSteps": []
+    },
+    {
+      "id": "cycles-2",
+      "type": "least-common-multiple",
+      "params": {
+        "a": 6,
+        "b": 15
+      },
+      "prompt": "Открой стартовые ворота при первом совместном сигнале. Периоды датчиков — 6 и 15 тактов.",
+      "hintSteps": []
+    },
+    {
+      "id": "cycles-3",
+      "type": "least-common-multiple",
+      "params": {
+        "a": 8,
+        "b": 20
+      },
+      "prompt": "Открой стартовые ворота при первом совместном сигнале. Периоды датчиков — 8 и 20 тактов.",
+      "hintSteps": []
+    },
+    {
+      "id": "cycles-4",
+      "type": "least-common-multiple",
+      "params": {
+        "a": 8,
+        "b": 24
+      },
+      "prompt": "Открой стартовые ворота при первом совместном сигнале. Периоды датчиков — 8 и 24 тактов.",
+      "hintSteps": []
+    }
+  ],
+  "rewards": [
+    {
+      "id": "suspension",
+      "kind": "unlock-upgrade",
+      "catalogId": "suspension"
+    },
+    {
+      "id": "turbo",
+      "kind": "unlock-upgrade",
+      "catalogId": "turbo"
+    }
+  ]
+}

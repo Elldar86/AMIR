@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMIRKHAN RACING · Первый заезд</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17212a;color:white;font:600 1rem system-ui}main{position:relative;width:100%;height:100svh;display:grid;place-items:center}canvas{width:100%;height:100%;object-fit:contain}header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:1em}header{top:4%;text-shadow:0 2px 5px #000}footer{bottom:5%}button,output{border:0;border-radius:.65rem;padding:.8em 1.3em;background:#18212bef;color:white;font:inherit}button{touch-action:none;user-select:none;min-height:48px}#gas{background:#ffae38;color:#211a13}button:active{transform:scale(.97)}[hidden]{display:none}
+
+dialog{width:min(34rem,90vw);max-height:84svh;overflow:auto;border:2px solid #d58d37;border-radius:1rem;background:#182530;color:white;padding:1.4rem}dialog::backdrop{background:#0a111ccc}dialog h2{margin:0;color:#ffb849}dialog p,dialog label{line-height:1.5}dialog button{background:#344858;margin:.25rem}dialog input{display:block;width:100%;padding:.7rem;margin:.7rem 0;font:inherit}dialog small{display:block;margin:.8rem 0;color:#a9d6ed}
+
+#mission{width:min(62rem,96vw);max-height:94svh;padding:0;border-color:#535e64}
+#mission[open]{display:grid;grid-template-columns:minmax(9rem,30%) 1fr}
+.pit{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#10202b33,#14212a88),url('./assets/garage/garage-bg.webp') center/cover;border-right:3px solid #efa238}
+.pit span{background:#172430e8;padding:.7rem;color:#ffbd64}.pit img{width:100%;object-fit:contain}
+#mission article{padding:clamp(.75rem,2vw,1.6rem);min-width:0}
+.bench{background:#263846;padding:.7rem;border-radius:.5rem;margin:.6rem 0}
+.bench select{font:inherit;padding:.45rem}.kits{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0}
+.kits span{border:1px solid #8597a2;background:#182832;color:#fff;border-bottom:3px solid #e5a94c;padding:.2rem .4rem;font-variant-numeric:tabular-nums}
+.bench button{background:#ffb849;color:#182530}
+@media(max-width:580px){#mission[open]{display:block}.pit{height:4rem;flex-direction:row;align-items:center}.pit img{width:4rem;height:4rem;object-position:top;object-fit:cover}}
+
+#garage{position:absolute;bottom:5%;left:4%;padding:1rem 1.4rem;background:#15222aee;border-left:4px solid #ffb849;border-radius:.5rem}
+#garage h1,#garage p{margin:.25em 0}#garage h1{font-size:clamp(1.4rem,4vw,3rem)}#depart{background:#ffb849;color:#182530;margin-top:.5rem}
+.kits .tray,.unpacked{display:flex;align-content:start;flex-wrap:wrap;gap:2px;padding:5px;max-width:100%;background:#12202b;border:1px solid #758490;border-bottom:4px solid #bd843e;border-radius:4px}
+.part{width:clamp(16px,2.3vw,30px);height:auto;aspect-ratio:1;object-fit:contain}.unpacked{border-color:#ef9953;width:fit-content}.unpacked:empty{display:none}
+@media(max-height:500px){#garage{padding:.5rem 1rem}#garage h1{font-size:1.35rem}}
+
+#garage label{margin:.4rem .25rem .4rem 0}#garage select{font:inherit;max-width:100%}
+#mission[open]{position:fixed;inset:6% 1% auto auto;margin:0;width:min(48vw,39rem);max-height:88svh;display:block;background:#13232bf5;border-left:4px solid #ecaa43}
+#mission::backdrop{background:transparent}.pit{display:none}#mission article{padding:1rem}#mission h2{font-size:1.25rem}
+#service{background:#ffb849;color:#182530}.gauge{height:.8rem;background:#384953;border-radius:.25rem;overflow:hidden}.gauge span{display:block;height:100%;background:#efa637}.gauge .pulse{background:#73d591}.flag-chip{display:inline-block;padding:.4rem;border-left:3px solid orange;margin:.2rem}
+#garage{max-width:95vw}#garage label[hidden]{display:none}
+@media(max-width:600px) and (orientation:portrait){#mission[open]{inset:auto 0 0;width:100%;max-height:56svh}body:has(#mission[open]) canvas{transform:translateY(-22svh)}}
+
+.marker-rail{position:relative;height:3.3rem;margin:1rem 1.3rem;border-bottom:3px solid #a4aeb2}.marker-rail span{position:absolute;bottom:0;transform:translateX(-50%);padding:.25rem;border-left:3px solid #ffc16e;background:#293e4d}.marker-rail .placed{bottom:1.5rem;color:#ffc16e}
+body:has(#mission[open]) footer,body:has(#mission[open]) #status,body:has(#mission[open]) #distance{visibility:hidden}
+@media(max-height:450px){#mission article{padding:.65rem}#mission h2{font-size:1.1rem}#mission p{margin:.35rem 0}#mission small{margin:.25rem 0}#mission input{margin:.3rem 0;padding:.35rem}}
+
+#garage{max-width:min(34rem,94vw);max-height:80svh;overflow:auto}
+#garage #run-goal,.next-action{border-left:3px solid #ffb849;padding:.4rem .7rem;margin:.55rem 0;background:#273943;color:#fff}
+.track-reading{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .75rem;margin:.4rem 0 .65rem}.track-reading strong{font-size:1.55rem;color:#ffc275;white-space:nowrap;font-variant-numeric:tabular-nums}.track-reading span{flex:1 1 13rem;line-height:1.35}
+
+#mission article,#mission section,#mission form,#garage{min-width:0;overflow-wrap:anywhere}
+#mission input,#garage select,dialog button{max-width:100%;box-sizing:border-box}
+#mission button,#garage button{touch-action:manipulation}
+#bonus-start{background:#ffba49;color:#17212a}
+@media (orientation:landscape) and (max-height:850px){
+ #mission[open]{inset:1.5dvh 1vw auto auto;width:min(66vw,52rem);max-height:97dvh;overflow-y:auto;overscroll-behavior:contain;scroll-padding:1rem}
+ #mission article{padding:.65rem 1rem}
+ #mission p,#mission small,#mission .next-action{margin:.3rem 0}
+ #mission section:has(.instruments){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(8rem,1fr);align-items:center;gap:.2rem .8rem}
+ #mission section:has(.instruments)>p:first-child,#mission section:has(.instruments)>.next-action{grid-column:1/-1}
+ #mission .instruments{grid-column:1;grid-row:3/span 4}
+ #mission section:has(.instruments)>input,#mission section:has(.instruments)>button,#mission section:has(.instruments)>[role=status]{grid-column:2;margin:.25rem 0}
+ #mission .marker-rail{height:2.2rem;margin:.65rem 1rem}
+ #mission .part{width:20px}
+ #garage{max-height:81dvh}
+}
+@media (orientation:portrait){#mission[open]{width:96vw;max-height:68dvh;inset:auto 2vw 1dvh;overflow-y:auto}header{flex-wrap:wrap;gap:.25rem}footer{flex-wrap:wrap}}
+</style>
+<main><canvas aria-label="Горная трасса и внедорожник №11"></canvas><header><strong>AMIRKHAN RACING</strong><span id="balance" hidden></span><span id="distance" hidden></span><output id="status" aria-live="polite">Загрузка трассы…</output></header><section id="garage"><h1>Мой гараж</h1><p id="season-goal"></p><p id="cup" hidden>Кубок чемпиона первого сезона</p><p id="engine-state"></p><label>Заезд <select id="mode"><option value="repair">Секрет механика</option></select></label><label id="variant-wrap" hidden>Испытание <select id="variant"></select></label><p id="run-goal" aria-live="polite"></p><button id="depart" disabled>Выехать на трассу →</button></section><footer hidden><button id="brake" disabled title="Стрелка влево">Тормоз ←</button><button id="retry-save" hidden>Повторить сохранение</button><button id="bonus-start" hidden>На призовую трассу →</button><button id="restart" hidden>В гараж</button><button id="service" hidden>Открыть капот</button><button id="gas" disabled title="Стрелка вправо">Газ →</button></footer></main>
+<dialog id="mission" aria-labelledby="mission-title"><aside class="pit"><span>Пит-стоп №11</span><img src="./assets/mechanic/mechanic-neutral.png" alt="Механик"></aside><article><h2 id="mission-title"></h2><section></section></article></dialog>
+<script type="module" src="./src/race/first-run.mjs"></script></html>
