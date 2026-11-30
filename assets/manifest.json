@@ -261,6 +261,164 @@
         0
       ],
       "sha256": "eb9eedaf2327253c4d7c64b184ad0622b9f8af04eb8f82145e7f2e311a3edfc4"
+    },
+    {
+      "id": "vehicle-rally-body",
+      "path": "assets/vehicle/vehicle-rally-body.png",
+      "width": 384,
+      "height": 192,
+      "scale": 1,
+      "pivot": [
+        192,
+        96
+      ],
+      "rearAxle": [
+        78,
+        150
+      ],
+      "frontAxle": [
+        297,
+        150
+      ],
+      "rearShockMount": [
+        98,
+        106
+      ],
+      "frontShockMount": [
+        277,
+        106
+      ],
+      "sha256": "e33f5c66a312002410e4cd1d92a87d9a3cea8236b2881175141c72fb95647834"
+    },
+    {
+      "id": "vehicle-rally-wheel",
+      "path": "assets/vehicle/vehicle-rally-wheel.png",
+      "width": 96,
+      "height": 96,
+      "scale": 1,
+      "pivot": [
+        48,
+        48
+      ],
+      "outerRadius": 40,
+      "bodyOffsets": [
+        [
+          30,
+          102
+        ],
+        [
+          249,
+          102
+        ]
+      ],
+      "sha256": "e8f2a03ba6428e51bb8498c9b0a9e0b51ac20c9780e8ca998dc504a5ff778e91"
+    },
+    {
+      "id": "vehicle-rally-chassis",
+      "path": "assets/vehicle/vehicle-rally-chassis.png",
+      "width": 384,
+      "height": 96,
+      "scale": 1,
+      "originInBody": [
+        0,
+        120
+      ],
+      "sha256": "2d43dd0c3ef964acc6d3af7ce1f0acddcf36550e1b00b437474b43c176007fd4"
+    },
+    {
+      "id": "vehicle-rally-shock",
+      "path": "assets/vehicle/vehicle-rally-shock.png",
+      "width": 64,
+      "height": 128,
+      "scale": 1,
+      "topEye": [
+        32,
+        11
+      ],
+      "bottomEye": [
+        32,
+        117
+      ],
+      "sha256": "bffcd2982ff48db00fccb8abe5d418e2ee8e80977556dc238230149718227946"
+    },
+    {
+      "id": "vehicle-buggy-body",
+      "path": "assets/vehicle/vehicle-buggy-body.png",
+      "width": 384,
+      "height": 192,
+      "scale": 1,
+      "pivot": [
+        192,
+        96
+      ],
+      "rearAxle": [
+        82,
+        171
+      ],
+      "frontAxle": [
+        307,
+        171
+      ],
+      "rearShockMount": [
+        82,
+        106
+      ],
+      "frontShockMount": [
+        307,
+        106
+      ],
+      "sha256": "47a1445562eb33c046b63bb053b00db9899349837735036376e99ad58a0e2ad2"
+    },
+    {
+      "id": "vehicle-buggy-wheel",
+      "path": "assets/vehicle/vehicle-buggy-wheel.png",
+      "width": 96,
+      "height": 96,
+      "scale": 1,
+      "pivot": [
+        48,
+        48
+      ],
+      "outerRadius": 46,
+      "bodyOffsets": [
+        [
+          34,
+          123
+        ],
+        [
+          259,
+          123
+        ]
+      ],
+      "sha256": "30cef05a861cb286f5629fdff8b8125fea0f073ecd9a7293eb920de51c537a36"
+    },
+    {
+      "id": "vehicle-buggy-chassis",
+      "path": "assets/vehicle/vehicle-buggy-chassis.png",
+      "width": 384,
+      "height": 96,
+      "scale": 1,
+      "originInBody": [
+        0,
+        120
+      ],
+      "sha256": "05ecc9fb972ede1d2ebf71744fa23bf47f45d2c678e5872ad0c87db96911c334"
+    },
+    {
+      "id": "vehicle-buggy-shock",
+      "path": "assets/vehicle/vehicle-buggy-shock.png",
+      "width": 64,
+      "height": 128,
+      "scale": 1,
+      "topEye": [
+        32,
+        11
+      ],
+      "bottomEye": [
+        32,
+        117
+      ],
+      "sha256": "e98e3f36887fa4261cebae5cd54f69414536e40430d55b4378f49237960c2777"
     }
   ]
 }

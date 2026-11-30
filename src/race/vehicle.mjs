@@ -1,12 +1,9 @@
 // Distances are in the source artwork's pixels, time is in seconds.
 export const stepSeconds = 1 / 60;
 const gravity = 1050;
-const stiffness = 75;
-const damping = 11;
-const sag = gravity / (2 * stiffness);
-const droop = 22;
-
-export function createVehicle(body, wheel, ground, startX) {
+export function createVehicle(body, wheel, ground, startX, tuning = {}) {
+  const {stiffness = 75, damping = 11, droop = 22, driveFactor = 1, brakeFactor = 1} = tuning;
+  const sag = gravity / (2 * stiffness);
   const offsets = [body.rearAxle, body.frontAxle].map(([x,y]) => [x-body.pivot[0], y-body.pivot[1]]);
   const [rear, front] = offsets;
   const inertia = ((front[0] - rear[0]) / 2) ** 2;
@@ -43,7 +40,7 @@ export function createVehicle(body, wheel, ground, startX) {
     }
     const traction = Math.min(1, support / gravity);
     const acceleration = upgradedEngine ? 970 : 740;
-    const drive = brake ? -1150 : gas ? acceleration : -155;
+    const drive = brake ? -1150 * brakeFactor : gas ? acceleration * driveFactor : -155;
     state.speed = Math.max(0, Math.min(upgradedEngine ? 1050 : 920, state.speed + (drive * traction + slopeForce) * stepSeconds));
     verticalSpeed += (gravity - support) * stepSeconds;
     angularSpeed += torque / inertia * stepSeconds;

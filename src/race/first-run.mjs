@@ -1,3 +1,4 @@
+import { cars, earned, partsFor } from '../garage/cars.mjs';
 import { browserLocks } from '../progress/browser-locks.mjs';
 import { loadWorkshop, playWorkshop } from '../education/track-workshop.mjs';
 import { loadMechanicMission, playMission } from '../education/mission-screen.mjs';
@@ -33,10 +34,8 @@ async function loadSprites() {
 
 function start(sprites, mission, route, workshop) {
   const get = id => sprites.get(id);
-  const body = get('vehicle-11-body');
-  const wheel = get('vehicle-11-wheel');
-  const chassis = get('vehicle-11-chassis');
-  const shock = get('vehicle-11-shock');
+  let currentCar = cars[0];
+  let {body, wheel, chassis, shock} = partsFor(currentCar, sprites);
   const backgrounds = ['sky', 'far', 'mid', 'near'].map(name => get('mountain-' + name));
   const {width, height} = backgrounds[0];
   canvas.width = width;
@@ -75,7 +74,7 @@ function start(sprites, mission, route, workshop) {
   }
   let stops = [], stopIndex = 0, flagOrigin = 0;
 
-  const startX = body.width * .6;
+
   let vehicle, accumulator, collected, finished;
   const balance = document.querySelector('#balance');
   const retrySave = document.querySelector('#retry-save');
@@ -132,6 +131,44 @@ function start(sprites, mission, route, workshop) {
   let installedFlags = [];
   let pixelsPerMetre = 80, gateLift = 0;
   let inGarage = true, upgradedEngine = false;
+  const picker = document.querySelector('#car-picker');
+  const carInfo = document.querySelector('#car-info');
+  function useCar(car) {
+    currentCar = car;
+    ({body, wheel, chassis, shock} = partsFor(car, sprites));
+    vehicle = createVehicle(body, wheel, ground, body.width * .6, car.physics);
+  }
+  function showCars(upgrades, selected) {
+    picker.replaceChildren();
+    const descriptions = [];
+    for (const car of cars) {
+      const unlocked = earned(car, upgrades);
+      const ready = Boolean(partsFor(car, sprites));
+      const option = new Option(car.name, car.id);
+      option.disabled = !unlocked || !ready;
+      picker.add(option);
+      const detail = document.createElement('li');
+      detail.textContent = car.name + ' — ' + (!unlocked ? car.goal : !ready ? 'Открыт. Ожидается графика.' : car.handling);
+      descriptions.push(detail);
+    }
+    carInfo.replaceChildren(...descriptions);
+    const choice = cars.find(car => car.id === selected && earned(car, upgrades) && partsFor(car, sprites)) ?? cars[0];
+    picker.value = choice.id;
+    useCar(choice);
+  }
+  picker.onchange = async () => {
+    const choice = cars.find(car => car.id === picker.value);
+    picker.disabled = depart.disabled = true;
+    try {
+      await progress.selectCar(choice.id);
+      useCar(choice);
+    } catch {
+      picker.value = currentCar.id;
+      status.textContent = 'Не удалось сохранить выбор машины';
+    } finally {
+      picker.disabled = depart.disabled = false;
+    }
+  };
   function openGarage() {
     inGarage = true;
     garage.hidden = false;
@@ -139,7 +176,9 @@ function start(sprites, mission, route, workshop) {
     distance.hidden = true;
     status.textContent = 'Гараж';
     let upgrades = [];
-    try { upgrades = progress.load().unlockedUpgrades; } catch {}
+    let selected = cars[0].id;
+    try { const saved = progress.load(); upgrades = saved.unlockedUpgrades; selected = saved.selectedCar; } catch {}
+    showCars(upgrades, selected);
     finalOption.disabled = !['engine','suspension','turbo'].every(id => upgrades.includes(id));
     finalOption.textContent = finalOption.disabled ? 'Большой финал · нужны три улучшения' : 'Большой финал';
     try {
@@ -198,7 +237,7 @@ function start(sprites, mission, route, workshop) {
     retrySave.hidden = true;
     bonusStart.hidden = true;
     buildTrack(mode.value === 'bonus' ? route.bonus : route);
-    vehicle = createVehicle(body, wheel, ground, startX);
+    vehicle = createVehicle(body, wheel, ground, body.width * .6, currentCar.physics);
     drivingTime = accumulator = collected = 0;
     stops = (mode.value === 'bonus' ? [] : mode.value === 'championship' ? route.championship :
       [{mode:mode.value, fraction:route.checkpointFraction, task:variant.value}])
@@ -309,6 +348,9 @@ function start(sprites, mission, route, workshop) {
         service.textContent = repair ? 'Открыть капот' : stop.mode === 'markers' ? 'Разметить трассу' : 'Настроить ворота';
         service.hidden = false;
         service.focus();
+        const prize = cars.find(car => car.reward && workshop.missions.find(m => m.id === stop.mode)?.rewardIds.includes(car.reward));
+        let newCar;
+        try { newCar = prize && !earned(prize, progress.load().unlockedUpgrades); } catch {}
         service.onclick = () => {
           service.hidden = true;
           function resume(flags = []) {
@@ -323,6 +365,7 @@ function start(sprites, mission, route, workshop) {
             paused = false;
             gas.disabled = brake.disabled = false;
             status.textContent = stopIndex < stops.length ? 'Удерживай газ до следующего флага' : 'Удерживай газ до финиша';
+            if (newCar) status.textContent = 'Открыт ' + prize.name.toLowerCase() + ' · газ до следующего флага';
             gas.focus();
           }
           if (repair) playMission(mission, progress, resume);

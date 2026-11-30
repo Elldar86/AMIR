@@ -1,8 +1,9 @@
+import { cars, earned } from '../garage/cars.mjs';
 const storageKey = 'amirkhan-racing:progress';
 const schemaVersion = 1;
 
 function emptyProgress() {
-  return { schemaVersion, revision: 0, coins: 0, missionAwards: {}, raceAwards: {}, unlockedUpgrades: [] };
+  return { schemaVersion, revision: 0, coins: 0, missionAwards: {}, raceAwards: {}, unlockedUpgrades: [], selectedCar: cars[0].id };
 }
 
 function isCount(value) {
@@ -37,6 +38,7 @@ function parseProgress(json) {
     coins: value.coins,
     missionAwards: value.missionAwards,
     raceAwards,
+    selectedCar: cars.find(car => car.id === value.selectedCar && earned(car, unlockedUpgrades))?.id ?? cars[0].id,
     unlockedUpgrades,
   };
 }
@@ -101,6 +103,14 @@ export function createProgressStore({ storage, locks }) {
         const unlockedUpgrades = [...new Set([...previous.unlockedUpgrades, ...ids])];
         if (unlockedUpgrades.length === previous.unlockedUpgrades.length) return previous;
         return write(previous, { ...previous, unlockedUpgrades });
+      });
+    },
+    async selectCar(id) {
+      return exclusive(() => {
+        const previous = load();
+        const car = cars.find(item => item.id === id);
+        if (!car || !earned(car, previous.unlockedUpgrades)) throw new Error('Машина ещё закрыта');
+        return previous.selectedCar === id ? previous : write(previous, {...previous, selectedCar:id});
       });
     },
     async finishRace(runId, coins, championship = false) {
